@@ -113,11 +113,11 @@ export default function StatementOfResult({
       <html>
         <head>
           <meta charset="utf-8" />
-          <title>Statement of Result - ${studentName}</title>
+          <title> </title>
           <style>
             @page {
               size: A4 portrait;
-              margin: 8mm 10mm;
+              margin: 0;
             }
             * {
               box-sizing: border-box;
@@ -390,6 +390,29 @@ export default function StatementOfResult({
               font-weight: 800 !important;
               color: #0f172a !important;
             }
+            html, body { height: 100%; }
+            body { padding: 10mm 12mm !important; }
+            .statement-sheet { height: 270mm !important; }
+            .statement-frame { height: 100% !important; padding: 8mm 10mm !important; justify-content: space-evenly !important; }
+            .statement-logo-img { height: 78px !important; max-width: 320px !important; }
+            .statement-contact-bar { font-size: 12.5px !important; }
+            .statement-address-block { font-size: 12px !important; }
+            .statement-main-title { font-size: 30px !important; margin-bottom: 8px !important; }
+            .statement-certify-sub { font-size: 15px !important; }
+            .statement-student-name { font-size: 24px !important; margin-bottom: 6px !important; }
+            .statement-intro-paragraph, .statement-results-lead { font-size: 14.5px !important; line-height: 1.5 !important; }
+            .statement-table-wrapper { max-width: 640px !important; }
+            .statement-results-table { font-size: 14.5px !important; }
+            .statement-results-table th, .statement-results-table td { padding: 10px 12px !important; }
+            .statement-results-table .cumulative-label-cell { font-size: 15px !important; }
+            .statement-results-table .cumulative-value-cell { font-size: 15.5px !important; }
+            .statement-grading-scale { font-size: 13px !important; line-height: 1.5 !important; }
+            .grading-scale-heading { font-size: 14px !important; }
+            .statement-declaration-text { font-size: 13px !important; }
+            .director-stamp-img { max-height: 80px !important; max-width: 210px !important; }
+            .signature-stamp-box, .signature-date-spacer { min-height: 80px !important; }
+            .signer-name, .date-label, .issue-date-text { font-size: 14.5px !important; }
+            .signer-title { font-size: 13px !important; }
             .no-print {
               display: none !important;
             }
