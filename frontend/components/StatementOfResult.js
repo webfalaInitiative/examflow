@@ -394,7 +394,7 @@ export default function StatementOfResult({
             body { padding: 10mm 12mm !important; }
             .statement-sheet { height: 270mm !important; }
             .statement-frame { height: 100% !important; padding: 8mm 10mm !important; justify-content: space-evenly !important; }
-            .statement-logo-img { height: 78px !important; max-width: 320px !important; }
+            .statement-logo-img { height: 92px !important; max-width: 340px !important; }
             .statement-contact-bar { font-size: 12.5px !important; }
             .statement-address-block { font-size: 12px !important; }
             .statement-main-title { font-size: 30px !important; margin-bottom: 8px !important; }
