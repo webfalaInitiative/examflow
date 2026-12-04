@@ -45,6 +45,8 @@ export default function StatementOfResult({
   overallGrade = null,
   directorName = 'Bakare Nafisat Opeyemi',
   directorTitle = 'Executive Director',
+  secondSignerName = 'Prof. Abdulwaheed Musa',
+  secondSignerTitle = 'Director of the Centre for AI and ML, KWASU',
   stampSignatureUrl = '/images/director-stamp-signature.png',
   issueDate = null,
   canEditDate = false,
@@ -341,8 +343,12 @@ export default function StatementOfResult({
             }
             .signature-col {
               text-align: center !important;
-              min-width: 200px !important;
+              flex: 1 1 0 !important;
+              min-width: 0 !important;
+              margin: 0 10px !important;
             }
+            .signature-col.left-sig { margin-left: 0 !important; }
+            .signature-col.right-sig { margin-right: 0 !important; }
             .signature-stamp-box {
               display: flex !important;
               align-items: flex-end !important;
@@ -413,6 +419,9 @@ export default function StatementOfResult({
             .signature-stamp-box, .signature-date-spacer { min-height: 80px !important; }
             .signer-name, .date-label, .issue-date-text { font-size: 14.5px !important; }
             .signer-title { font-size: 13px !important; }
+            .statement-signatures-section { align-items: flex-start !important; }
+            .signature-stamp-box, .signature-date-spacer { height: 84px !important; min-height: 84px !important; box-sizing: border-box !important; }
+            .director-stamp-img { max-height: 80px !important; }
             .no-print {
               display: none !important;
             }
@@ -687,6 +696,14 @@ export default function StatementOfResult({
               <div className="signature-rule" />
               <div className="signer-name">{directorName}</div>
               <div className="signer-title">{directorTitle}</div>
+            </div>
+
+            {/* Middle Signature: Director of the Centre for AI and ML, KWASU */}
+            <div className="signature-col middle-sig">
+              <div className="signature-stamp-box" />
+              <div className="signature-rule" />
+              <div className="signer-name">{secondSignerName}</div>
+              <div className="signer-title">{secondSignerTitle}</div>
             </div>
 
             {/* Right Signature: Date */}
