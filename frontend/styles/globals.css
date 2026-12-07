@@ -968,13 +968,8 @@ textarea { min-height: 100px; resize: vertical; }
 
 .signature-col {
   text-align: center;
-  flex: 1 1 0;
-  min-width: 0;
-  margin: 0 10px;
+  min-width: 220px;
 }
-
-.signature-col.left-sig { margin-left: 0; }
-.signature-col.right-sig { margin-right: 0; }
 
 .signature-stamp-box {
   display: flex;
@@ -1303,26 +1298,5 @@ textarea { min-height: 100px; resize: vertical; }
 
   .signer-title {
     font-size: 10.5px !important;
-  }
-}
-
-
-/* Keep all signature lines on the same level */
-.statement-signatures-section { align-items: flex-start; }
-.signature-stamp-box,
-.signature-date-spacer {
-  height: 68px;
-  min-height: 68px;
-  box-sizing: border-box;
-}
-.director-stamp-img { max-height: 64px; }
-
-@media print {
-  .statement-signatures-section { align-items: flex-start !important; }
-  .signature-stamp-box,
-  .signature-date-spacer {
-    height: 52px !important;
-    min-height: 52px !important;
-    box-sizing: border-box !important;
   }
 }
