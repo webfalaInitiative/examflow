@@ -14,7 +14,6 @@ export default function MyResultsPage() {
   const [submissions, setSubmissions] = useState([]);
   const [selectedExam, setSelectedExam] = useState(null);
   const [selectedCombined, setSelectedCombined] = useState(null);
-  const [showFullStatement, setShowFullStatement] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -132,18 +131,6 @@ export default function MyResultsPage() {
 
   const subjectRows = getSubjectBreakdown();
 
-  // Prepare full program skill sets from completed subject rows
-  const fullProgramSkillSets = subjectRows
-    .filter((r) => r.finalVal !== '—')
-    .map((r) => {
-      const numScore = parseFloat(r.finalVal) || 0;
-      return {
-        name: r.subject,
-        score: numScore,
-        grade: getStatementGrade(numScore),
-      };
-    });
-
   return (
     <RequireAuth>
       <DashboardLayout>
@@ -152,27 +139,6 @@ export default function MyResultsPage() {
             <h1>My Results 📈</h1>
             <p>Track your academic test and exam performance & download official transcripts</p>
           </div>
-          {fullProgramSkillSets.length > 0 && (
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => setShowFullStatement(true)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                background: '#0f172a',
-                borderColor: '#0f172a',
-                color: '#fff',
-                padding: '10px 18px',
-                fontWeight: 700,
-                borderRadius: 8,
-                boxShadow: '0 4px 12px rgba(15,23,42,0.15)',
-              }}
-            >
-              🎓 View Official Statement of Result
-            </button>
-          )}
         </div>
 
         <div className="stats-grid">
@@ -195,17 +161,7 @@ export default function MyResultsPage() {
         {/* Structured Subject Breakdown Table (Test, Exam, Final, Grade) */}
         <div className="panel" style={{ marginBottom: 32 }}>
           <div className="panel-header" style={{ background: 'linear-gradient(135deg, #1e1b4b, #312e81)', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-            <h2 style={{ color: '#fff', margin: 0 }}>📊 Subject Academic Performance Breakdown</h2>
-            {fullProgramSkillSets.length > 0 && (
-              <button
-                type="button"
-                className="btn-sm"
-                onClick={() => setShowFullStatement(true)}
-                style={{ background: '#ffffff', color: '#1e1b4b', fontWeight: 700, border: 'none', borderRadius: 6, padding: '6px 14px', cursor: 'pointer' }}
-              >
-                📄 Generate Statement of Result
-              </button>
-            )}
+            <h2 style={{ color: '#fff', margin: 0 }}>📊 Subject Results (Test, Exam & Final)</h2>
           </div>
           <div className="panel-body no-pad">
             {loading ? (
@@ -365,24 +321,6 @@ export default function MyResultsPage() {
                 issueDate={selectedCombined.issueDate || '9th September, 2025'}
                 directorName={selectedCombined.directorName || 'Bakare Nafisat Opeyemi'}
                 onClose={() => setSelectedCombined(null)}
-              />
-            </div>
-          </div>
-        )}
-
-        {/* Full Program Statement of Result Modal */}
-        {showFullStatement && (
-          <div className="modal-overlay" onClick={() => setShowFullStatement(false)}>
-            <div
-              className="modal modal-lg printable-modal-content"
-              onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: 860, background: '#ffffff', borderRadius: 12, padding: '24px 20px', maxHeight: '95vh', overflowY: 'auto' }}
-            >
-              <StatementOfResult
-                student={user}
-                programName="Women in AI Fellowship 2025"
-                skillSets={fullProgramSkillSets}
-                onClose={() => setShowFullStatement(false)}
               />
             </div>
           </div>
